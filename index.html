@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrousel d'Images - JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-images"></i> Carrousel d'Images</h1>
+            <p>Un carrousel moderne avec contrôles automatiques</p>
+        </header>
+
+        <div class="carousel-container">
+            <!-- Carrousel principal -->
+            <div class="carousel">
+                <div class="carousel-track">
+                    <div class="slide active" data-slide="1">
+                        <img src="https://picsum.photos/800/500?random=1" alt="Image 1" loading="lazy">
+                        <div class="slide-content">
+                            <h3>Paysage Naturel</h3>
+                            <p>Découvrez la beauté de la nature à travers ces paysages époustouflants.</p>
+                        </div>
+                    </div>
+                    <div class="slide" data-slide="2">
+                        <img src="https://picsum.photos/800/500?random=2" alt="Image 2" loading="lazy">
+                        <div class="slide-content">
+                            <h3>Ville Moderne</h3>
+                            <p>L'architecture urbaine moderne et les gratte-ciels impressionnants.</p>
+                        </div>
+                    </div>
+                    <div class="slide" data-slide="3">
+                        <img src="https://picsum.photos/800/500?random=3" alt="Image 3" loading="lazy">
+                        <div class="slide-content">
+                            <h3>Montagnes</h3>
+                            <p>Les sommets enneigés et les vallées profondes des plus hautes montagnes.</p>
+                        </div>
+                    </div>
+                    <div class="slide" data-slide="4">
+                        <img src="https://picsum.photos/800/500?random=4" alt="Image 4" loading="lazy">
+                        <div class="slide-content">
+                            <h3>Océan</h3>
+                            <p>La puissance et la tranquillité de l'océan, avec ses vagues infinies.</p>
+                        </div>
+                    </div>
+                    <div class="slide" data-slide="5">
+                        <img src="https://picsum.photos/800/500?random=5" alt="Image 5" loading="lazy">
+                        <div class="slide-content">
+                            <h3>Forêt</h3>
+                            <p>L'immensité et la biodiversité des forêts tropicales luxuriantes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Indicateurs -->
+                <div class="carousel-indicators">
+                    <button class="indicator active" data-slide-to="0" aria-label="Aller à la slide 1"></button>
+                    <button class="indicator" data-slide-to="1" aria-label="Aller à la slide 2"></button>
+                    <button class="indicator" data-slide-to="2" aria-label="Aller à la slide 3"></button>
+                    <button class="indicator" data-slide-to="3" aria-label="Aller à la slide 4"></button>
+                    <button class="indicator" data-slide-to="4" aria-label="Aller à la slide 5"></button>
+                </div>
+
+                <!-- Contrôles de navigation -->
+                <button class="carousel-control prev" aria-label="Image précédente">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-control next" aria-label="Image suivante">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- Panneau de contrôle -->
+            <div class="control-panel">
+                <div class="control-group">
+                    <h4><i class="fas fa-play-circle"></i> Lecture</h4>
+                    <div class="control-buttons">
+                        <button class="btn btn-primary" id="playPauseBtn">
+                            <i class="fas fa-pause"></i>
+                            <span>Pause</span>
+                        </button>
+                        <button class="btn btn-secondary" id="restartBtn">
+                            <i class="fas fa-redo"></i>
+                            <span>Redémarrer</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h4><i class="fas fa-clock"></i> Vitesse</h4>
+                    <div class="speed-control">
+                        <input type="range" id="speedSlider" min="1" max="10" value="3" step="1">
+                        <div class="speed-display">
+                            <span id="speedValue">3</span> secondes
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h4><i class="fas fa-cog"></i> Options</h4>
+                    <div class="options">
+                        <label class="option">
+                            <input type="checkbox" id="autoRestart" checked>
+                            <span class="checkmark"></span>
+                            Redémarrage automatique
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" id="showCaptions" checked>
+                            <span class="checkmark"></span>
+                            Afficher les légendes
+                        </label>
+                        <label class="option">
+                            <input type="checkbox" id="keyboardControl" checked>
+                            <span class="checkmark"></span>
+                            Contrôle clavier
+                        </label>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h4><i class="fas fa-info-circle"></i> Informations</h4>
+                    <div class="info-display">
+                        <div class="info-item">
+                            <span class="label">Slide actuelle:</span>
+                            <span class="value" id="currentSlide">1</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Total:</span>
+                            <span class="value" id="totalSlides">5</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">État:</span>
+                            <span class="value" id="playState">En lecture</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thumbnails (optionnel) -->
+        <div class="thumbnails-container">
+            <h4>Miniatures</h4>
+            <div class="thumbnails">
+                <div class="thumbnail active" data-slide-to="0">
+                    <img src="https://picsum.photos/150/100?random=1" alt="Miniature 1">
+                </div>
+                <div class="thumbnail" data-slide-to="1">
+                    <img src="https://picsum.photos/150/100?random=2" alt="Miniature 2">
+                </div>
+                <div class="thumbnail" data-slide-to="2">
+                    <img src="https://picsum.photos/150/100?random=3" alt="Miniature 3">
+                </div>
+                <div class="thumbnail" data-slide-to="3">
+                    <img src="https://picsum.photos/150/100?random=4" alt="Miniature 4">
+                </div>
+                <div class="thumbnail" data-slide-to="4">
+                    <img src="https://picsum.photos/150/100?random=5" alt="Miniature 5">
+                </div>
+            </div>
+        </div>
+
+        <!-- Mode plein écran -->
+        <div class="fullscreen-overlay" id="fullscreenOverlay">
+            <div class="fullscreen-carousel">
+                <button class="fullscreen-close" id="fullscreenClose">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="fullscreen-track">
+                    <!-- Les slides seront dupliqués ici en JS -->
+                </div>
+                <button class="fullscreen-control prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="fullscreen-control next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bouton plein écran -->
+        <button class="fullscreen-btn" id="fullscreenBtn" title="Mode plein écran">
+            <i class="fas fa-expand"></i>
+        </button>
+
+        <script src="script.js"></script>
+    </div>
+</body>
+</html>
